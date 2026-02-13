@@ -86,10 +86,7 @@ export class TelegramBot {
     private async poll() {
         if (this.stopped) return;
         try {
-            const url = new URL("/getUpdates", this.baseUrl);
-            url.searchParams.set("offset", String(this.lastUpdateId + 1));
-            url.searchParams.set("timeout", "1");
-            url.searchParams.set("allowed_updates", JSON.stringify(["message"]));
+            const url = `${this.baseUrl}/getUpdates?offset=${this.lastUpdateId + 1}&timeout=1&allowed_updates=${encodeURIComponent(JSON.stringify(["message"]))}`;
 
             const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
             if (!res.ok) return;
