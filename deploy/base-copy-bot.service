@@ -1,0 +1,15 @@
+[Unit]
+Description=Base Copy Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/base-copy-bot
+EnvironmentFile=/opt/base-copy-bot/.env
+ExecStart=/usr/bin/node /opt/base-copy-bot/dist/index.js
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
